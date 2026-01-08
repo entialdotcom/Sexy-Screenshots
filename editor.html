@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScreenCapture Pro - Editor</title>
+  <link rel="stylesheet" href="css/editor.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fira+Code:wght@400;700&family=Inter:wght@400;600;700&family=Lora:wght@400;700&family=Merriweather:wght@400;700&family=Oswald:wght@400;700&family=Playfair+Display:wght@400;700&family=Roboto:wght@400;700&family=Source+Code+Pro:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <!-- Header / Toolbar -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="3" width="20" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+            <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          <span>ScreenCapture Pro</span>
+        </div>
+      </div>
+
+      <div class="header-center">
+        <!-- Tool buttons -->
+        <div class="tool-group">
+          <button class="tool-btn active" data-tool="select" title="Select (V)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/>
+            </svg>
+          </button>
+          <button class="tool-btn" data-tool="crop" title="Crop (C)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 2v4h12v12h4M2 6h4m12 12v4"/>
+            </svg>
+          </button>
+          <button class="tool-btn" data-tool="draw" title="Draw (D)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+              <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+            </svg>
+          </button>
+          <button class="tool-btn" data-tool="line" title="Line (L)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="5" y1="19" x2="19" y2="5"/>
+            </svg>
+          </button>
+          <button class="tool-btn" data-tool="arrow" title="Arrow (A)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="5" y1="19" x2="19" y2="5"/>
+              <polyline points="13 5 19 5 19 11"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="tool-group">
+          <!-- Outline Shape Dropdown -->
+          <div class="shape-dropdown">
+            <button class="tool-btn" id="outlineShapeBtn" data-tool="rectangle" title="Outline Shape">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="1"/>
+              </svg>
+            </button>
+            <div class="shape-dropdown-content" id="outlineShapeMenu">
+              <button data-shape="rectangle" data-filled="false" title="Rectangle">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="5" width="18" height="14" rx="1"/>
+                </svg>
+                <span>Rectangle</span>
+              </button>
+              <button data-shape="square" data-filled="false" title="Square">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="18" height="18" rx="1"/>
+                </svg>
+                <span>Square</span>
+              </button>
+              <button data-shape="circle" data-filled="false" title="Circle">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9"/>
+                </svg>
+                <span>Circle</span>
+              </button>
+              <button data-shape="triangle" data-filled="false" title="Triangle">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="12,3 22,21 2,21"/>
+                </svg>
+                <span>Triangle</span>
+              </button>
+              <button data-shape="star" data-filled="false" title="Star">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="12,2 15,9 22,9 17,14 19,21 12,17 5,21 7,14 2,9 9,9"/>
+                </svg>
+                <span>Star</span>
+              </button>
+            </div>
+          </div>
+          <!-- Filled Shape Dropdown -->
+          <div class="shape-dropdown">
+            <button class="tool-btn" id="filledShapeBtn" data-tool="rectangle-filled" title="Filled Shape">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                <rect x="3" y="3" width="18" height="18" rx="1"/>
+              </svg>
+            </button>
+            <div class="shape-dropdown-content" id="filledShapeMenu">
+              <button data-shape="rectangle" data-filled="true" title="Rectangle">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                  <rect x="3" y="5" width="18" height="14" rx="1"/>
+                </svg>
+                <span>Rectangle</span>
+              </button>
+              <button data-shape="square" data-filled="true" title="Square">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                  <rect x="3" y="3" width="18" height="18" rx="1"/>
+                </svg>
+                <span>Square</span>
+              </button>
+              <button data-shape="circle" data-filled="true" title="Circle">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                  <circle cx="12" cy="12" r="9"/>
+                </svg>
+                <span>Circle</span>
+              </button>
+              <button data-shape="triangle" data-filled="true" title="Triangle">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                  <polygon points="12,3 22,21 2,21"/>
+                </svg>
+                <span>Triangle</span>
+              </button>
+              <button data-shape="star" data-filled="true" title="Star">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                  <polygon points="12,2 15,9 22,9 17,14 19,21 12,17 5,21 7,14 2,9 9,9"/>
+                </svg>
+                <span>Star</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tool-group">
+          <button class="tool-btn" data-tool="text" title="Text (T)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="4 7 4 4 20 4 20 7"/>
+              <line x1="9" y1="20" x2="15" y2="20"/>
+              <line x1="12" y1="4" x2="12" y2="20"/>
+            </svg>
+          </button>
+          <!-- Emoji/Sticker dropdown -->
+          <div class="emoji-dropdown">
+            <button class="tool-btn" id="emojiBtn" data-tool="emoji" title="Stickers">
+              <span style="font-size: 16px;">😊</span>
+            </button>
+            <div class="emoji-dropdown-content" id="emojiMenu">
+              <button data-emoji="👍" title="Thumbs Up"><span>👍</span><span>Thumbs Up</span></button>
+              <button data-emoji="😊" title="Smile"><span>😊</span><span>Smile</span></button>
+              <button data-emoji="😢" title="Sad"><span>😢</span><span>Sad</span></button>
+              <button data-emoji="😂" title="Laughter"><span>😂</span><span>Laughter</span></button>
+              <button data-emoji="😞" title="Disappointed"><span>😞</span><span>Disappointed</span></button>
+              <button data-emoji="😠" title="Angry"><span>😠</span><span>Angry</span></button>
+              <button data-emoji="✅" title="Tick"><span>✅</span><span>Tick</span></button>
+              <button data-emoji="❌" title="X"><span>❌</span><span>X</span></button>
+            </div>
+          </div>
+          <div class="highlight-dropdown">
+            <button class="tool-btn" id="highlightBtn" data-tool="highlight" title="Highlight (H)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 11l-6 6v3h9l3-3"/>
+                <path d="M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/>
+              </svg>
+            </button>
+            <div class="highlight-dropdown-content" id="highlightMenu">
+              <button data-highlight-color="#FFFF00" title="Yellow">
+                <span class="highlight-swatch" style="background: #FFFF00;"></span>
+                <span>Yellow</span>
+              </button>
+              <button data-highlight-color="#00FFFF" title="Neon Blue">
+                <span class="highlight-swatch" style="background: #00FFFF;"></span>
+                <span>Neon Blue</span>
+              </button>
+              <button data-highlight-color="#FF69B4" title="Pink">
+                <span class="highlight-swatch" style="background: #FF69B4;"></span>
+                <span>Pink</span>
+              </button>
+              <button data-highlight-color="#39FF14" title="Green">
+                <span class="highlight-swatch" style="background: #39FF14;"></span>
+                <span>Green</span>
+              </button>
+              <button data-highlight-color="#FF6B6B" title="Red">
+                <span class="highlight-swatch" style="background: #FF6B6B;"></span>
+                <span>Red</span>
+              </button>
+              <button data-highlight-color="#FFA500" title="Orange">
+                <span class="highlight-swatch" style="background: #FFA500;"></span>
+                <span>Orange</span>
+              </button>
+            </div>
+          </div>
+          <button class="tool-btn" data-tool="blur" title="Blur (B)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" stroke-dasharray="2 2"/>
+              <circle cx="12" cy="12" r="6" stroke-dasharray="2 2"/>
+              <circle cx="12" cy="12" r="2"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Tool options -->
+        <div class="tool-options">
+          <div class="color-picker-wrapper">
+            <input type="color" id="colorPicker" value="#D95030" title="Color">
+            <span class="color-preview" id="colorPreview"></span>
+          </div>
+
+          <div class="stroke-width-wrapper" id="strokeOptions">
+            <label>Size:</label>
+            <input type="range" id="strokeWidth" min="1" max="20" value="3">
+            <span id="strokeWidthValue">3px</span>
+          </div>
+
+
+          <!-- Text options (shown when text tool is selected) -->
+          <div class="text-options" id="textOptions" style="display: none;">
+            <button class="font-style-btn" id="fontWeightBtn" title="Bold">B</button>
+            <button class="font-style-btn" id="fontItalicBtn" title="Italic"><em>I</em></button>
+            <select id="fontFamily" title="Font Family">
+              <option value="Inter" style="font-family: 'Inter', sans-serif;" selected>Inter</option>
+              <option value="Roboto" style="font-family: 'Roboto', sans-serif;">Roboto</option>
+              <option value="Oswald" style="font-family: 'Oswald', sans-serif;">Oswald</option>
+              <option value="Bebas Neue" style="font-family: 'Bebas Neue', sans-serif;">Bebas Neue</option>
+              <option value="Playfair Display" style="font-family: 'Playfair Display', serif;">Playfair Display</option>
+              <option value="Merriweather" style="font-family: 'Merriweather', serif;">Merriweather</option>
+              <option value="Lora" style="font-family: 'Lora', serif;">Lora</option>
+              <option value="Fira Code" style="font-family: 'Fira Code', monospace;">Fira Code</option>
+              <option value="Source Code Pro" style="font-family: 'Source Code Pro', monospace;">Source Code Pro</option>
+            </select>
+            <select id="fontSize" title="Font Size">
+              <option value="14">14px</option>
+              <option value="18">18px</option>
+              <option value="24" selected>24px</option>
+              <option value="32">32px</option>
+              <option value="48">48px</option>
+              <option value="64">64px</option>
+              <option value="96">96px</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Undo/Redo -->
+        <div class="history-buttons">
+          <button class="icon-btn" id="undoBtn" title="Undo (Ctrl+Z)" disabled>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 7v6h6"/>
+              <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>
+            </svg>
+          </button>
+          <button class="icon-btn" id="redoBtn" title="Redo (Ctrl+Y)" disabled>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 7v6h-6"/>
+              <path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <button class="btn btn-secondary" id="resetBtn">Reset</button>
+        <div class="export-dropdown">
+          <button class="btn btn-primary" id="downloadBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Download
+          </button>
+          <div class="dropdown-content" id="exportDropdown">
+            <button data-format="png">PNG</button>
+            <button data-format="pdf">PDF</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main canvas area -->
+    <main class="main">
+      <div class="canvas-container" id="canvasContainer">
+        <canvas id="mainCanvas"></canvas>
+        <canvas id="overlayCanvas"></canvas>
+
+        <!-- Crop overlay -->
+        <div class="crop-overlay" id="cropOverlay" style="display: none;">
+          <div class="crop-area" id="cropArea">
+            <div class="crop-handle" data-handle="nw"></div>
+            <div class="crop-handle" data-handle="n"></div>
+            <div class="crop-handle" data-handle="ne"></div>
+            <div class="crop-handle" data-handle="w"></div>
+            <div class="crop-handle" data-handle="e"></div>
+            <div class="crop-handle" data-handle="sw"></div>
+            <div class="crop-handle" data-handle="s"></div>
+            <div class="crop-handle" data-handle="se"></div>
+          </div>
+        </div>
+
+        <!-- Text input -->
+        <textarea id="textInput" class="text-input" style="display: none;"></textarea>
+      </div>
+
+      <!-- Crop controls -->
+      <div class="crop-controls" id="cropControls" style="display: none;">
+        <button class="btn btn-primary" id="applyCrop">Apply Crop</button>
+        <button class="btn btn-secondary" id="cancelCrop">Cancel</button>
+      </div>
+    </main>
+
+    <!-- Status bar -->
+    <footer class="footer">
+      <span id="imageSize">Loading...</span>
+      <a href="https://ential.com" target="_blank" rel="noopener noreferrer" class="footer-credit">❤️ Made with Love + Code by Ential</a>
+      <span id="zoomLevel">100%</span>
+    </footer>
+  </div>
+
+  <!-- jsPDF library for PDF export -->
+  <script src="lib/jspdf.umd.min.js"></script>
+  <script src="js/editor.js"></script>
+</body>
+</html>

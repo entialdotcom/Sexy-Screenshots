@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "ScreenCapture Pro",
+  "version": "1.0.0",
+  "description": "Capture full page screenshots with editing, cropping, and export to PNG, JPEG, or PDF",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "downloads",
+    "notifications"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "js/background.js"
+  },
+  "commands": {
+    "capture-full-page": {
+      "suggested_key": {
+        "default": "Alt+Shift+P",
+        "mac": "Alt+Shift+P"
+      },
+      "description": "Capture full page screenshot"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["editor.html", "css/*", "js/*", "lib/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
