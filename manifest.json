@@ -1,14 +1,20 @@
 {
   "manifest_version": 3,
   "name": "ScreenCapture Pro",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "Capture full page screenshots with editing, cropping, and export to PNG, JPEG, or PDF",
   "permissions": [
     "activeTab",
-    "scripting",
     "storage",
     "downloads",
     "notifications"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["js/content.js"],
+      "run_at": "document_idle"
+    }
   ],
   "action": {
     "default_popup": "popup.html",
