@@ -107,14 +107,26 @@ async function cropScreenshot(dataUrl, rect) {
   return await blobToDataUrl(resultBlob);
 }
 
-// Verify content script is available
+// Verify content script is available, inject if missing
 async function ensureContentScript(tabId) {
   try {
     // Try to ping the content script
     await chrome.tabs.sendMessage(tabId, { type: 'getPageInfo' });
   } catch (e) {
-    // Content script not available - page may need refresh after extension install
-    throw new Error('Please refresh the page and try again.');
+    // Content script not available - try to inject it
+    try {
+      await chrome.scripting.executeScript({
+        target: { tabId: tabId },
+        files: ['js/content.js']
+      });
+      // Wait a moment for the script to initialize
+      await new Promise(resolve => setTimeout(resolve, 100));
+      // Verify it's now available
+      await chrome.tabs.sendMessage(tabId, { type: 'getPageInfo' });
+    } catch (injectError) {
+      console.error('Failed to inject content script:', injectError);
+      throw new Error('Cannot capture this page. Please try a different website.');
+    }
   }
 }
 

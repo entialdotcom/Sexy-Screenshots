@@ -180,7 +180,7 @@
           left: 0;
           width: 100vw;
           height: 100vh;
-          background: rgba(0, 0, 0, 0.3);
+          background: transparent;
           z-index: 2147483647;
           cursor: crosshair;
           font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
@@ -188,8 +188,8 @@
         #screencapture-pro-selection {
           position: absolute;
           border: 2px solid #D95030;
-          background: rgba(217, 80, 48, 0.1);
-          box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.4);
+          background: transparent;
+          box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.6);
           display: none;
         }
         #screencapture-pro-instructions {

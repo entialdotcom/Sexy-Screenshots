@@ -5,6 +5,7 @@
   "description": "Capture full page screenshots with editing, cropping, and export to PNG, JPEG, or PDF",
   "permissions": [
     "activeTab",
+    "scripting",
     "storage",
     "downloads",
     "notifications"
